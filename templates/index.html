@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}CareerLift | AI-Powered Career Guidance{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">
+            <i data-lucide="rocket" style="width:14px;height:14px;"></i>
+            <span>AI-Powered Career Guidance</span>
+        </div>
+
+        <h1>Find Your <span class="highlight">Career Path</span> with AI</h1>
+
+        <p>CareerLift helps you discover roles, generate personalized learning roadmaps, and build professional resumes—all in one place.</p>
+
+        <div class="hero-search">
+            <div class="input-wrapper">
+                <i data-lucide="search" class="search-icon" style="width:18px;height:18px;"></i>
+                <input type="text" class="input input-lg input-with-icon" placeholder="Ex: Data Scientist...">
+            </div>
+            <a href="/explorer" class="btn btn-primary btn-lg">Explore</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://picsum.photos/seed/career-hero/1200/600" alt="Dashboard Preview">
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>Everything you need to level up</h2>
+            <p>Comprehensive tools designed for students and early professionals.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon primary">
+                    <i data-lucide="map" style="width:24px;height:24px;"></i>
+                </div>
+                <h3>AI Roadmaps</h3>
+                <p>Step-by-step guides tailored to your career goals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon accent">
+                    <i data-lucide="file-check" style="width:24px;height:24px;"></i>
+                </div>
+                <h3>Resume Builder</h3>
+                <p>Generate professional resumes optimized for ATS.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon primary">
+                    <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+                </div>
+                <h3>Chatbot Mentor</h3>
+                <p>Get instant answers to your career questions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon accent">
+                    <i data-lucide="trending-up" style="width:24px;height:24px;"></i>
+                </div>
+                <h3>Progress Tracking</h3>
+                <p>Visualize your journey and stay motivated.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-box">
+            <div class="cta-text">
+                <h2>Ready to lift your career?</h2>
+                <p>Join thousands of users discovering their potential and building their futures today.</p>
+                <a href="/signup" class="btn btn-white btn-lg">
+                    Get Started Now
+                    <i data-lucide="arrow-right" style="width:20px;height:20px;"></i>
+                </a>
+            </div>
+            <div class="cta-preview">
+                <div class="cta-preview-row">
+                    <div class="cta-avatar"></div>
+                    <div class="cta-lines">
+                        <div class="cta-line w1"></div>
+                        <div class="cta-line w2"></div>
+                    </div>
+                </div>
+                <div class="cta-progress-bar">
+                    <div class="cta-progress-fill"></div>
+                </div>
+                <div class="cta-stats">
+                    <span>Progress: 65%</span>
+                    <span>3 stages left</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

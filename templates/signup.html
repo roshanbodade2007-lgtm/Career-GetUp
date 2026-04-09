@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | CareerLift</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="rocket" style="width:20px;height:20px;"></i>
+                </div>
+                <span>Career<span class="highlight">Lift</span></span>
+            </a>
+            <h1>Create your account</h1>
+            <p class="auth-subtitle">Start your career growth journey today</p>
+
+            <form class="auth-form" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="input" id="signup-name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="input" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="input" id="signup-password" placeholder="Create a password" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="/login">Log in</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function handleSignup(e) {
+            e.preventDefault();
+            alert('Account created! (Demo mode)');
+            window.location.href = '/dashboard';
+        }
+    </script>
+</body>
+</html>

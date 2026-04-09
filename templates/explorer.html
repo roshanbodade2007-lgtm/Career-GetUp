@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Explore Careers | CareerLift{% endblock %}
+
+{% block content %}
+<main class="container" style="padding: 3rem 1rem;">
+    <div class="explorer-header">
+        <h1>Explore Career Paths</h1>
+        <p>Discover your next move. From creative arts to deep tech, we have roadmaps for everything.</p>
+        <div class="search-wrapper">
+            <i data-lucide="search" class="search-icon" style="width:20px;height:20px;"></i>
+            <input type="text" id="career-search" class="input input-lg input-with-icon" placeholder="Search by title, skill, or industry...">
+        </div>
+    </div>
+
+    <div class="careers-grid" id="careers-grid">
+        {% for career in careers %}
+        <div class="card career-card" data-title="{{ career.title|lower }}" data-tags="{{ career.tags|join(',')|lower }}" data-desc="{{ career.description|lower }}">
+            <div class="career-card-image">
+                <img src="{{ career.image }}" alt="{{ career.title }}">
+                <div class="overlay"></div>
+                <div class="tags">
+                    {% for tag in career.tags %}
+                    <span class="badge badge-white">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="career-card-header">
+                <span class="badge badge-primary">{{ career.difficulty }}</span>
+                <span class="career-card-salary">
+                    <i data-lucide="trending-up" class="trending" style="width:12px;height:12px;"></i>
+                    {{ career.salary }}
+                </span>
+            </div>
+            <h3>{{ career.title }}</h3>
+            <p class="career-card-desc">{{ career.description }}</p>
+            <div class="career-card-footer">
+                <a href="/roadmap/{{ career.id }}" class="btn btn-primary btn-full">
+                    <i data-lucide="map" style="width:18px;height:18px;"></i>
+                    View Roadmap
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">
+            <i data-lucide="briefcase" style="width:40px;height:40px;"></i>
+        </div>
+        <h3>No careers found</h3>
+        <p>Try searching for something else like "Data", "Security", or "Management".</p>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Career search/filter
+    const searchInput = document.getElementById('career-search');
+    const grid = document.getElementById('careers-grid');
+    const emptyState = document.getElementById('empty-state');
+    const cards = grid.querySelectorAll('.career-card');
+
+    searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.dataset.title;
+            const tags = card.dataset.tags;
+            const desc = card.dataset.desc;
+            const match = title.includes(query) || tags.includes(query) || desc.includes(query);
+            card.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+        });
+
+        emptyState.style.display = visibleCount === 0 ? '' : 'none';
+    });
+</script>
+{% endblock %}

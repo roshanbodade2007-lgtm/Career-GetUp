@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}{{ career_title }} Roadmap | CareerLift{% endblock %}
+
+{% block content %}
+<!-- Loading State -->
+<div class="loading-page" id="loading-state">
+    <nav class="navbar"><div class="container"></div></nav>
+    <div class="loading-center">
+        <div class="spinner spinner-lg"></div>
+        <p style="font-size:1.25rem;font-weight:500;animation:pulse 2s infinite;">Generating your personalized roadmap...</p>
+    </div>
+</div>
+
+<!-- Roadmap Content (hidden until loaded) -->
+<main class="container" id="roadmap-content" style="display:none;padding:3rem 1rem;">
+    <div class="roadmap-layout">
+        <!-- Left: Info & Progress -->
+        <div class="roadmap-sidebar">
+            <div class="roadmap-info">
+                <span class="badge badge-primary" style="margin-bottom:1rem;">Roadmap</span>
+                <h1 id="roadmap-title">{{ career_title }}</h1>
+                <p>Follow this AI-curated sequence to master the skills needed for this role.</p>
+
+                <div class="roadmap-progress">
+                    <div class="roadmap-progress-header">
+                        <span>Overall Progress</span>
+                        <span class="pct" id="progress-pct">0%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+                    </div>
+                    <div class="roadmap-progress-footer">
+                        <span id="progress-text">0 of 0 stages complete</span>
+                    </div>
+                </div>
+
+                <div class="roadmap-tools">
+                    <h3>Quick Tools</h3>
+                    <a href="/resume" class="btn btn-outline btn-full" style="margin-bottom:0.5rem;">Open Resume Builder</a>
+                    <a href="/chat" class="btn btn-outline btn-full">Ask AI Mentor</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Stages -->
+        <div class="roadmap-stages" id="roadmap-stages"></div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const careerId = "{{ career_id }}";
+    const careerTitle = "{{ career_title }}";
+    let completedStages = [];
+    let totalStages = 0;
+
+    // Fetch roadmap from API
+    async function loadRoadmap() {
+        try {
+            const res = await fetch('/api/roadmap', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ careerPath: careerTitle })
+            });
+            const data = await res.json();
+
+            if (data.error) {
+                alert('Error: ' + data.error);
+                return;
+            }
+
+            renderRoadmap(data);
+        } catch (err) {
+            console.error('Failed to load roadmap:', err);
+            alert('Failed to generate roadmap. Please try again.');
+        }
+    }
+
+    function renderRoadmap(data) {
+        const container = document.getElementById('roadmap-stages');
+        const stages = data.roadmap || [];
+        totalStages = stages.length;
+        container.innerHTML = '';
+
+        stages.forEach((stage, index) => {
+            const stageEl = document.createElement('div');
+            stageEl.className = 'stage';
+            stageEl.innerHTML = `
+                ${index < stages.length - 1 ? '<div class="stage-connector"></div>' : ''}
+                <button class="stage-indicator" id="indicator-${index}" onclick="toggleStage(${index})">
+                    <i data-lucide="circle" style="width:20px;height:20px;"></i>
+                </button>
+                <div class="stage-content" id="content-${index}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+                        <h2>${stage.title}</h2>
+                        <div class="stage-skills">
+                            ${stage.skills.map(s => `<span class="badge badge-outline">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="stage-section">
+                        <h3 class="topics-title">
+                            <i data-lucide="book-open" style="width:16px;height:16px;"></i> Topics to Learn
+                        </h3>
+                        <ul class="topics-list">
+                            ${stage.learningTopics.map(t => `
+                                <li><div class="topic-dot"></div>${t}</li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="stage-section">
+                        <h3 class="resources-title">
+                            <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i> Recommended Resources
+                        </h3>
+                        ${stage.recommendedResources.map(r => `
+                            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="resource-link">
+                                <div class="resource-name">
+                                    <i data-lucide="play-circle" style="width:20px;height:20px;"></i>
+                                    <span>${r.name}</span>
+                                </div>
+                                <i data-lucide="external-link" class="external-icon" style="width:16px;height:16px;"></i>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            container.appendChild(stageEl);
+        });
+
+        // Re-init icons
+        lucide.createIcons();
+
+        // Show content, hide loading
+        document.getElementById('loading-state').style.display = 'none';
+        document.getElementById('roadmap-content').style.display = '';
+        updateProgress();
+    }
+
+    function toggleStage(index) {
+        const idx = completedStages.indexOf(index);
+        if (idx === -1) {
+            completedStages.push(index);
+        } else {
+            completedStages.splice(idx, 1);
+        }
+        updateStageUI(index);
+        updateProgress();
+    }
+
+    function updateStageUI(index) {
+        const indicator = document.getElementById('indicator-' + index);
+        const content = document.getElementById('content-' + index);
+        const isCompleted = completedStages.includes(index);
+
+        if (isCompleted) {
+            indicator.classList.add('completed');
+            indicator.innerHTML = '<i data-lucide="check-circle-2" style="width:24px;height:24px;"></i>';
+            content.classList.add('completed');
+        } else {
+            indicator.classList.remove('completed');
+            indicator.innerHTML = '<i data-lucide="circle" style="width:20px;height:20px;"></i>';
+            content.classList.remove('completed');
+        }
+        lucide.createIcons();
+    }
+
+    function updateProgress() {
+        const pct = totalStages > 0 ? Math.round((completedStages.length / totalStages) * 100) : 0;
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('progress-bar').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = completedStages.length + ' of ' + totalStages + ' stages complete';
+    }
+
+    // Load on page load
+    loadRoadmap();
+</script>
+{% endblock %}

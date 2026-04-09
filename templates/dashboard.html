@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CareerLift{% endblock %}
+
+{% block content %}
+<main style="background:rgba(241,245,249,0.2);min-height:calc(100vh - 64px);">
+    <div class="container" style="padding:2rem 1rem 4rem;">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div>
+                <div class="label">
+                    <i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i>
+                    <span>Dashboard Overview</span>
+                </div>
+                <h1>Welcome back, Alex! 👋</h1>
+            </div>
+            <a href="/explorer" class="btn btn-primary">
+                <i data-lucide="plus" style="width:18px;height:18px;"></i> New Career Goal
+            </a>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Main Content -->
+            <div>
+                <!-- Active Goal Card -->
+                <div class="goal-card">
+                    <div class="goal-card-body">
+                        <div class="goal-top">
+                            <div>
+                                <span class="badge badge-white" style="margin-bottom:1rem;">Active Goal</span>
+                                <h2 style="font-size:2.5rem;margin-bottom:0.5rem;">Data Scientist</h2>
+                                <p style="color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:0.5rem;">
+                                    <i data-lucide="clock" style="width:16px;height:16px;"></i>
+                                    Est. completion: 4 months
+                                </p>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="goal-pct">35%</div>
+                                <div class="goal-pct-label">Completed</div>
+                            </div>
+                        </div>
+                        <div class="progress progress-white" style="height:1rem;">
+                            <div class="progress-bar" style="width:35%;"></div>
+                        </div>
+                        <div class="goal-progress-stats">
+                            <span>2 stages done</span>
+                            <span>4 remaining</span>
+                        </div>
+                    </div>
+                    <div class="goal-footer">
+                        <div class="goal-next">
+                            <div class="goal-next-icon">
+                                <i data-lucide="map" style="width:20px;height:20px;"></i>
+                            </div>
+                            <div>
+                                <div class="goal-next-label">Up next</div>
+                                <div class="goal-next-text">Data Visualization with Python</div>
+                            </div>
+                        </div>
+                        <a href="/roadmap/data-scientist" class="btn btn-white">
+                            Continue Learning <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cards Row -->
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-icon accent">
+                                <i data-lucide="trophy" style="width:24px;height:24px;"></i>
+                            </div>
+                            <h3>Recent Achievements</h3>
+                            <p class="card-desc">Track your learning milestones</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="achievement-item">
+                                <i data-lucide="check-circle-2" style="width:18px;height:18px;color:var(--success);"></i>
+                                <span>Completed Python Basics</span>
+                            </div>
+                            <div class="achievement-item">
+                                <i data-lucide="check-circle-2" style="width:18px;height:18px;color:var(--success);"></i>
+                                <span>Resume Score: 85/100</span>
+                            </div>
+                            <div class="achievement-item">
+                                <i data-lucide="check-circle-2" style="width:18px;height:18px;color:var(--success);"></i>
+                                <span>Started Data Scientist Path</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-icon primary">
+                                <i data-lucide="rocket" style="width:24px;height:24px;"></i>
+                            </div>
+                            <h3>AI Insights</h3>
+                            <p class="card-desc">Personalized recommendations</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="insight-text">
+                                "Based on your progress in Python, you might enjoy learning about Data Visualization next. We've added resources to your roadmap!"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div>
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <a href="/resume" class="quick-action">
+                        <div class="quick-action-icon primary">
+                            <i data-lucide="file-text" style="width:24px;height:24px;"></i>
+                        </div>
+                        <div>
+                            <h4>Resume Builder</h4>
+                            <p>Optimize your career profile</p>
+                        </div>
+                    </a>
+                    <a href="/chat" class="quick-action">
+                        <div class="quick-action-icon accent">
+                            <i data-lucide="message-square" style="width:24px;height:24px;"></i>
+                        </div>
+                        <div>
+                            <h4>Chat with Mentor</h4>
+                            <p>Ask career questions anytime</p>
+                        </div>
+                    </a>
+                    <a href="/explorer" class="quick-action">
+                        <div class="quick-action-icon dark">
+                            <i data-lucide="map" style="width:24px;height:24px;"></i>
+                        </div>
+                        <div>
+                            <h4>New Roadmap</h4>
+                            <p>Explore a different field</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="webinar-card">
+                    <h4>Upcoming Webinar</h4>
+                    <p>Mastering Technical Interviews with AI-curated tips.</p>
+                    <div class="webinar-footer">
+                        <div class="webinar-date">Sept 25 • 4PM</div>
+                        <button class="btn btn-sm" style="background:white;color:#0f172a;border-radius:0.5rem;">Remind Me</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

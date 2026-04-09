@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CareerLift</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="rocket" style="width:20px;height:20px;"></i>
+                </div>
+                <span>Career<span class="highlight">Lift</span></span>
+            </a>
+            <h1>Welcome back</h1>
+            <p class="auth-subtitle">Log in to continue your career journey</p>
+
+            <form class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="input" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="input" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">Log In</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="/signup">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function handleLogin(e) {
+            e.preventDefault();
+            // For demo purposes, navigate to dashboard
+            alert('Login successful! (Demo mode)');
+            window.location.href = '/dashboard';
+        }
+    </script>
+</body>
+</html>

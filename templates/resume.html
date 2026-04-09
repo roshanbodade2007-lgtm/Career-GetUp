@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}AI Resume Builder | CareerLift{% endblock %}
+
+{% block content %}
+<main style="background:#f8fafc;min-height:calc(100vh - 64px);">
+    <div class="container" style="padding:3rem 1rem;">
+        <div style="max-width:72rem;margin:0 auto;">
+            <!-- Header -->
+            <div class="resume-header">
+                <div>
+                    <h1>AI Resume Builder</h1>
+                    <p class="text-muted">Fill in your details and let AI craft the perfect professional resume.</p>
+                </div>
+                <div class="resume-header-actions" id="result-actions" style="display:none;">
+                    <button class="btn btn-outline" onclick="window.print()">
+                        <i data-lucide="download" style="width:18px;height:18px;"></i> Download PDF
+                    </button>
+                    <button class="btn btn-primary" onclick="resetForm()">Edit Details</button>
+                </div>
+            </div>
+
+            <div class="resume-layout">
+                <!-- Input Panel -->
+                <div class="resume-form" id="form-panel">
+                    <div class="card">
+                        <div class="card-header" style="padding:1.5rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem;font-weight:700;">
+                            <i data-lucide="file-text" style="width:20px;height:20px;color:var(--primary);"></i>
+                            Basic Information
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row" style="margin-bottom:1rem;">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input class="input" id="r-name" value="Alex Johnson">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input class="input" id="r-email" value="alex@example.com">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label">Target Job Title</label>
+                                <input class="input" id="r-target" value="Full Stack Engineer" placeholder="e.g. Data Scientist">
+                            </div>
+
+                            <!-- Experience -->
+                            <div style="margin-bottom:1rem;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                                    <label class="form-label">Experience</label>
+                                    <button class="btn btn-ghost btn-sm" onclick="addExperience()">
+                                        <i data-lucide="plus" style="width:14px;height:14px;"></i> Add
+                                    </button>
+                                </div>
+                                <div id="experience-list">
+                                    <div class="experience-item">
+                                        <input class="input" placeholder="Job Title" value="Junior Developer">
+                                        <textarea class="textarea" placeholder="Short description of role">Worked on frontend features using React and TypeScript.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-full btn-lg" id="generate-btn" onclick="generateResume()" style="margin-top:1rem;">
+                                <i data-lucide="sparkles" style="width:20px;height:20px;"></i>
+                                Generate & Optimize Resume
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="resume-output" id="output-panel">
+                    <!-- Placeholder -->
+                    <div class="resume-placeholder" id="placeholder-state">
+                        <div class="icon-box">
+                            <i data-lucide="file-text" style="width:48px;height:48px;"></i>
+                        </div>
+                        <h3>No Resume Generated Yet</h3>
+                        <p>Fill out the details on the left to see your AI-optimized resume and professional scoring.</p>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="resume-loading" id="loading-state" style="display:none;">
+                        <div class="spinner-wrapper">
+                            <div class="spinner spinner-lg"></div>
+                        </div>
+                        <h3>Crafting your professional story...</h3>
+                        <p>Our AI is analyzing job requirements and matching your skills to industry standards.</p>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results-state" style="display:none;">
+                        <div class="tabs-header">
+                            <button class="tab-btn resume-tab active" onclick="switchTab('resume')">
+                                <i data-lucide="file-text" style="width:18px;height:18px;"></i> Resume View
+                            </button>
+                            <button class="tab-btn insights-tab" onclick="switchTab('insights')">
+                                <i data-lucide="trending-up" style="width:18px;height:18px;"></i> AI Insights
+                            </button>
+                        </div>
+
+                        <div class="tab-content active" id="tab-resume">
+                            <div class="resume-view">
+                                <pre id="resume-content"></pre>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="tab-insights">
+                            <div class="insights-grid">
+                                <div class="insight-card">
+                                    <div class="insight-card-header primary">
+                                        <i data-lucide="trending-up" style="width:20px;height:20px;"></i>
+                                        Optimization Score
+                                    </div>
+                                    <div class="insight-card-body" style="text-align:center;padding:2rem;">
+                                        <div class="score-circle">
+                                            <span class="score-value" id="score-value">85</span>
+                                            <div class="score-ring"></div>
+                                        </div>
+                                        <p class="text-sm text-muted">Your resume is strong for <strong id="score-role">Full Stack Engineer</strong></p>
+                                    </div>
+                                </div>
+                                <div class="insight-card">
+                                    <div class="insight-card-header accent">
+                                        <i data-lucide="check-circle" style="width:20px;height:20px;"></i>
+                                        Keyword Matches
+                                    </div>
+                                    <div class="insight-card-body">
+                                        <p class="text-sm text-muted" style="font-style:italic;" id="keyword-summary"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card" style="border-radius:1.5rem;">
+                                <div class="card-header" style="padding:1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem;font-weight:700;">
+                                    <i data-lucide="lightbulb" style="width:20px;height:20px;color:#f59e0b;"></i>
+                                    Suggestions for Improvement
+                                </div>
+                                <div class="card-body" style="padding:1.5rem;">
+                                    <ul class="suggestions-list" id="suggestions-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function addExperience() {
+        const list = document.getElementById('experience-list');
+        const item = document.createElement('div');
+        item.className = 'experience-item';
+        item.innerHTML = `
+            <div class="experience-header">
+                <span></span>
+                <button class="btn btn-ghost btn-sm" onclick="this.closest('.experience-item').remove()" style="color:var(--destructive);">
+                    <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+                </button>
+            </div>
+            <input class="input" placeholder="Job Title">
+            <textarea class="textarea" placeholder="Short description of role"></textarea>
+        `;
+        list.appendChild(item);
+        lucide.createIcons();
+    }
+
+    async function generateResume() {
+        const btn = document.getElementById('generate-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;"></div> Optimizing...';
+
+        document.getElementById('placeholder-state').style.display = 'none';
+        document.getElementById('results-state').style.display = 'none';
+        document.getElementById('loading-state').style.display = '';
+
+        // Gather experience data
+        const expItems = document.querySelectorAll('.experience-item');
+        const experience = [];
+        expItems.forEach(item => {
+            const inputs = item.querySelectorAll('input');
+            const textareas = item.querySelectorAll('textarea');
+            experience.push({
+                title: inputs[0] ? inputs[0].value : '',
+                company: 'Company',
+                startDate: '2022',
+                endDate: 'Present',
+                description: textareas[0] ? textareas[0].value : ''
+            });
+        });
+
+        const payload = {
+            name: document.getElementById('r-name').value,
+            email: document.getElementById('r-email').value,
+            phone: '+1 555-0199',
+            targetRole: document.getElementById('r-target').value,
+            skills: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+            education: [{ degree: 'B.S. Computer Science', institution: 'Tech University', startDate: '2018', endDate: '2022' }],
+            experience: experience,
+            projects: [{ name: 'SaaS Dashboard', description: 'A high-performance monitoring tool.' }]
+        };
+
+        try {
+            const res = await fetch('/api/resume', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (data.error) {
+                alert('Error: ' + data.error);
+                document.getElementById('loading-state').style.display = 'none';
+                document.getElementById('placeholder-state').style.display = '';
+                return;
+            }
+
+            // Show results
+            document.getElementById('resume-content').textContent = data.generatedResumeContent || '';
+            document.getElementById('score-value').textContent = data.resumeScore || 85;
+            document.getElementById('score-role').textContent = payload.targetRole;
+            document.getElementById('keyword-summary').textContent = data.keywordOptimizationSummary || '';
+
+            const sugList = document.getElementById('suggestions-list');
+            sugList.innerHTML = '';
+            (data.suggestionsForImprovement || []).forEach((s, i) => {
+                sugList.innerHTML += `<li class="suggestion-item"><div class="suggestion-number">${i+1}</div>${s}</li>`;
+            });
+
+            document.getElementById('loading-state').style.display = 'none';
+            document.getElementById('results-state').style.display = '';
+            document.getElementById('result-actions').style.display = '';
+            document.getElementById('form-panel').style.opacity = '0.5';
+            document.getElementById('form-panel').style.pointerEvents = 'none';
+
+        } catch (err) {
+            alert('Failed to generate resume. Please try again.');
+            document.getElementById('loading-state').style.display = 'none';
+            document.getElementById('placeholder-state').style.display = '';
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="sparkles" style="width:20px;height:20px;"></i> Generate & Optimize Resume';
+            lucide.createIcons();
+        }
+    }
+
+    function resetForm() {
+        document.getElementById('results-state').style.display = 'none';
+        document.getElementById('result-actions').style.display = 'none';
+        document.getElementById('placeholder-state').style.display = '';
+        document.getElementById('form-panel').style.opacity = '1';
+        document.getElementById('form-panel').style.pointerEvents = 'auto';
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelector(`.${tab}-tab`).classList.add('active');
+        document.getElementById('tab-' + tab).classList.add('active');
+    }
+</script>
+{% endblock %}
